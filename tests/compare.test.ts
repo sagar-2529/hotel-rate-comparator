@@ -1,0 +1,3 @@
+import{describe,it,expect}from'vitest';import{cheapest}from'../src/compare.js';import type{Hotel}from'../src/types.js';
+const h=(supplier:'A'|'B',price:number):Hotel=>({supplier,price,hotelId:'1',name:'Hotel'});
+describe('rate comparison',()=>{it('A cheaper',()=>expect(cheapest([h('A',90)],[h('B',100)])?.supplier).toBe('A'));it('B cheaper',()=>expect(cheapest([h('A',100)],[h('B',90)])?.supplier).toBe('B'));it('tie selects A',()=>expect(cheapest([h('A',100)],[h('B',100)])?.supplier).toBe('A'));it('one empty',()=>expect(cheapest([],[h('B',100)])?.supplier).toBe('B'));it('both empty',()=>expect(cheapest([],[])).toBeNull());});
